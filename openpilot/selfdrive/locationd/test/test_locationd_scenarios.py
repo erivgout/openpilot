@@ -35,6 +35,7 @@ class Scenario(Enum):
   ACCEL_CONSISTENT_SPIKES = 'accel_consistent_spikes'
   SENSOR_TIMING_SPIKE_MIDWAY = 'timing_spikes'
   SENSOR_TIMING_CONSISTENT_SPIKES = 'timing_consistent_spikes'
+  CAMERA_ODOMETRY_INVALID = 'camera_odometry_invalid'
 
 
 def get_select_fields_data(logs):
@@ -95,6 +96,9 @@ def run_scenarios(scenario, logs):
       msg.accelerometer.timestamp -= int(0.150 * 1e9)
     count = 1 if scenario == Scenario.SENSOR_TIMING_SPIKE_MIDWAY else CONSISTENT_SPIKES_COUNT
     logs = modify_logs_midway(logs, 'accelerometer', count, timing_spike)
+
+  elif scenario == Scenario.CAMERA_ODOMETRY_INVALID:
+    logs = modify_logs_midway(logs, 'cameraOdometry', 1, lambda msg: setattr(msg, 'valid', False))
 
   replayed_logs = replay_process_with_name(name='locationd', lr=logs)
   return get_select_fields_data(logs), get_select_fields_data(replayed_logs)
@@ -202,6 +206,10 @@ class TestLocationdScenarios(OpenpilotTestCase):
     orig_data, replayed_data = run_scenarios(Scenario.SENSOR_TIMING_SPIKE_MIDWAY, self.logs)
     assert np.all(replayed_data['inputs_flag'] == orig_data['inputs_flag'])
     assert np.all(replayed_data['sensors_flag'] == orig_data['sensors_flag'])
+
+  def test_single_invalid_camera_odometry(self):
+    orig_data, replayed_data = run_scenarios(Scenario.CAMERA_ODOMETRY_INVALID, self.logs)
+    assert np.all(replayed_data['inputs_flag'] == orig_data['inputs_flag'])
 
   def test_consistent_timing_spikes(self):
     """
