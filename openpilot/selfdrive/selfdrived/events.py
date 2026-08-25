@@ -1053,7 +1053,7 @@ if HARDWARE.get_device_type() == 'mici':
         "Car in Blindspot",
         "",
         AlertStatus.userPrompt, AlertSize.small,
-        Priority.LOW, VisualAlert.none, AudibleAlert.prompt, .1),
+        Priority.LOW, VisualAlert.none, AudibleAlert.prompt, 2.),
     },
     EventName.steerSaturated: {
       ET.WARNING: Alert(
