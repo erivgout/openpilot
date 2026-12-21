@@ -118,3 +118,9 @@ The driver-facing camera and microphone are only logged if you explicitly opt-in
 
 By using openpilot, you agree to [our Privacy Policy](https://comma.ai/privacy). You understand that use of this software or its related services will generate certain types of user data, which may be logged and stored at the sole discretion of comma. By accepting this agreement, you grant an irrevocable, perpetual, worldwide right to comma for the use of this data.
 </details>
+
+## Fork license
+
+The [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE-MITNC) applies only to original
+contributions by erivgout to this fork. The [upstream license](LICENSE) and all
+third-party notices remain in effect for the code they cover.
